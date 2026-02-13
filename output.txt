@@ -1,0 +1,81 @@
+The Silent Server – Backend Debugging Assignment
+===============================================
+
+Email Used:
+vishal@gmail.com
+
+--------------------------------------------------
+TASK 1: LOGIN
+--------------------------------------------------
+
+Command:
+curl -X POST http://localhost:3000/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"vishal@gmail.com","password":"password123"}'
+
+Output:
+{
+    "message": "OTP sent",
+    "loginSessionId": "yrk47"
+}
+
+Server Console OTP Log:
+649124
+
+
+
+--------------------------------------------------
+TASK 2: VERIFY OTP
+--------------------------------------------------
+
+Command:
+curl -c cookies.txt -X POST http://localhost:3000/auth/verify-otp \
+  -H "Content-Type: application/json" \
+  -d '{"loginSessionId":"yrk47","otp":"649124"}'
+
+Output:
+{
+    "message": "OTP verified"
+}
+
+
+--------------------------------------------------
+TASK 3: GET TOKEN
+--------------------------------------------------
+
+Command:
+curl -b cookies.txt -X POST http://localhost:3000/auth/token
+
+Output:
+{
+    "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InZpc2hhbEBnbWFpbC5jb20iLCJpYXQiOjE3NzA5NjU0MzMsImV4cCI6MTc3MDk2NjMzM30.lV9JE_iDA4qPU9Gb33TzUEdGYFOnrBEbJW5022tbInA"
+}
+
+
+
+
+--------------------------------------------------
+TASK 4: ACCESS PROTECTED ROUTE
+--------------------------------------------------
+
+Command:
+curl -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InZpc2hhbEBnbWFpbC5jb20iLCJpYXQiOjE3NzA5NjU0MzMsImV4cCI6MTc3MDk2NjMzM30.lV9JE_iDA4qPU9Gb33TzUEdGYFOnrBEbJW5022tbInA" http://localhost:3000/protected
+
+Output:
+{
+    "message": "Access granted",
+    "user": {
+        "email": "vishal@gmail.com",
+        "iat": 1770965433,
+        "exp": 1770966333
+    },
+    "success_flag": "FLAG-dmlzaGFsQGdtYWlsLmNvbV9DT01QTEVURURfQVNTSUdOTUVOVA=="
+}
+
+Success Flag:
+"FLAG-dmlzaGFsQGdtYWlsLmNvbV9DT01QTEVURURfQVNTSUdOTUVOVA=="
+
+
+===============================================
+FINAL RESULT: AUTHENTICATION FLOW COMPLETED
+===============================================
